@@ -1,2 +1,20 @@
 # Books to skip when exporting Play Books highlights (npm run highlights:play-books).
 # One per line: part of the title or the slug, case doesn't matter.
+
+and-away
+fast-like-a
+feel-good-productivity
+time-surfing
+the-ministry-for-the-future
+the-art-of-gathering
+letters-to-a-young-contrarian
+the-accidental-activist
+postcapitalism
+me-and-white-supremacy
+expecting-better
+how-to-write-a-lot
+hope-rising
+invincible
+manhood
+lying
+ultra-processed-people

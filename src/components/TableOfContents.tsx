@@ -10,8 +10,16 @@ interface TableOfContentsProps {
   toc: TocItem[] | null
 }
 
+function countItems(items: TocItem[]): number {
+  return items.reduce(
+    (total, item) => total + 1 + countItems(item.children ?? []),
+    0,
+  )
+}
+
 export function TableOfContents({ toc }: TableOfContentsProps) {
-  if (!toc || toc.length === 0) {
+  // A single entry isn't worth navigating
+  if (!toc || countItems(toc) <= 1) {
     return null
   }
 

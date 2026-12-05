@@ -5,7 +5,7 @@ import { proseMdxComponents } from '@/components/prose-mdx-components'
 import { TableOfContents } from '@/components/TableOfContents'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { seo } from '@/lib/seo'
-import { cn, formatDate } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 import { MDXContent } from '@content-collections/mdx/react'
 import { allBooks } from 'content-collections'
 
@@ -42,7 +42,7 @@ function RouteComponent() {
   return (
     <section className="relative">
       <article className="prose-ui max-w-3xl">
-        <div className="mb-8 flex flex-row items-start gap-6">
+        <header className="not-prose mb-10 flex flex-row items-start gap-6">
           {book.coverImage && (
             <img
               src={book.coverImage}
@@ -50,38 +50,38 @@ function RouteComponent() {
               className="w-28 shrink-0 rounded-sm shadow-lg sm:w-32"
             />
           )}
-          <div>
-            <h1 className="font-heading inline-block text-4xl leading-tight lg:text-5xl">
+          <div className="flex flex-col">
+            <h1 className="font-heading text-4xl leading-tight lg:text-5xl">
               {book.title}
             </h1>
-            <p className="text-muted-foreground text-lg">by {book.author}</p>
-            <div className="text-muted-foreground mt-1 flex items-center gap-3 text-sm">
-              {book.date && (
-                <time dateTime={book.date}>
-                  Finished on {formatDate(book.date)}
-                </time>
-              )}
-              {book.rating && (
-                <span
-                  className="flex items-center gap-0.5"
-                  aria-label={`Rated ${book.rating} out of 5`}
-                >
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star
-                      key={i}
-                      className={cn(
-                        'h-3.5 w-3.5',
-                        i < book.rating!
-                          ? 'fill-accent text-accent'
-                          : 'text-muted-foreground/40',
-                      )}
-                    />
-                  ))}
-                </span>
-              )}
-            </div>
+            <p className="text-muted-foreground mt-1 text-lg">
+              by {book.author}
+            </p>
+            {book.description && (
+              <p className="text-foreground/80 mt-4 max-w-prose text-base leading-relaxed">
+                {book.description}
+              </p>
+            )}
+            {book.rating && (
+              <span
+                className="mt-4 flex items-center gap-1"
+                aria-label={`Rated ${book.rating} out of 5`}
+              >
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star
+                    key={i}
+                    className={cn(
+                      'h-4 w-4',
+                      i < book.rating!
+                        ? 'fill-accent text-accent'
+                        : 'text-muted-foreground/40',
+                    )}
+                  />
+                ))}
+              </span>
+            )}
           </div>
-        </div>
+        </header>
         <MDXContent code={book.mdx} components={proseMdxComponents} />
         <hr className="mt-12" />
 

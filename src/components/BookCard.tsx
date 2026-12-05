@@ -5,7 +5,6 @@ type BookCardProps = {
   author: string
   description: string
   slug: string
-  date: string
   readingTime?: string
   coverImage?: string | null
 }
@@ -15,7 +14,6 @@ export function BookCard({
   author,
   description,
   slug,
-  date,
   readingTime,
   coverImage,
 }: BookCardProps) {
@@ -43,21 +41,9 @@ export function BookCard({
               by {author}
             </span>
           </h3>
-          <div className="text-muted-foreground flex items-center gap-2 text-sm">
-            <span>
-              {new Date(date).toLocaleDateString('en-GB', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-              })}
-            </span>
-            {readingTime && (
-              <>
-                <span className="text-muted-foreground">•</span>
-                <span>{readingTime}</span>
-              </>
-            )}
-          </div>
+          {readingTime && (
+            <div className="text-muted-foreground text-sm">{readingTime}</div>
+          )}
           <p className="text-muted-foreground text-base">{description}</p>
         </div>
       </Link>

@@ -32,7 +32,6 @@ function RouteComponent() {
                 author={book.author}
                 description={book.description}
                 slug={book._meta.path}
-                date={book.date}
                 readingTime={book.readingTime}
                 coverImage={book.coverImage}
               />
