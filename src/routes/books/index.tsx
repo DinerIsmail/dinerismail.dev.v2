@@ -21,8 +21,7 @@ function RouteComponent() {
     <>
       <h2 className="mb-4 text-2xl font-semibold">Book notes</h2>
       <p className="text-muted-foreground mb-8">
-        Notes, thoughts and highlights from books I&apos;ve been reading. Less
-        polished than articles, more useful than a star rating.
+        Highlights and thoughts from books I&apos;ve been reading. I come back to them when I need a spark. Feel free to browse.
       </p>
       <section className="flex w-full flex-col items-start gap-4">
         <ul className="group/list flex w-full flex-col gap-8 md:gap-10">
