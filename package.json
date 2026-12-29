@@ -54,7 +54,7 @@
     "@shikijs/transformers": "4.8.2",
     "@tanstack/devtools-vite": "0.8.8",
     "@types/mdx": "^2.0.14",
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
